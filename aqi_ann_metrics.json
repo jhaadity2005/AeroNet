@@ -1,0 +1,228 @@
+{
+  "model_name": "AeroNet Dual-Head Deep ANN",
+  "architecture": "10 -> 64 (ReLU + Dropout 0.08) -> 32 (ReLU) -> [1 Regression AQI, 6 Softmax Category]",
+  "total_parameters": 3015,
+  "dataset_mode": "synthetic_stress_test_benchmark",
+  "dataset_label": "Offline Synthetic Stress-Test Benchmark (100,000 rows, CPCB/WHO calibrated)",
+  "total_rows": 100000,
+  "splits": {
+    "train": 70000,
+    "validation": 15000,
+    "test": 15000
+  },
+  "epochs": 15,
+  "training_seconds": 1.85,
+  "test_metrics": {
+    "mae": 8.267,
+    "rmse": 10.453,
+    "r2": 0.9937,
+    "category_accuracy_pct": 90.71
+  },
+  "confusion_matrix_6x6": [
+    [
+      947,
+      196,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      193,
+      3266,
+      319,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      230,
+      4066,
+      23,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      139,
+      1751,
+      71,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      73,
+      2179,
+      64
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      86,
+      1397
+    ]
+  ],
+  "category_labels": [
+    "Good",
+    "Satisfactory",
+    "Moderately Polluted",
+    "Poor",
+    "Very Poor",
+    "Severe"
+  ],
+  "permutation_importance": [
+    {
+      "feature": "pm25",
+      "mae_increase": 100.677
+    },
+    {
+      "feature": "pm10",
+      "mae_increase": 26.195
+    },
+    {
+      "feature": "o3",
+      "mae_increase": 4.166
+    },
+    {
+      "feature": "no2",
+      "mae_increase": 3.941
+    },
+    {
+      "feature": "wind_kmh",
+      "mae_increase": 2.112
+    },
+    {
+      "feature": "co",
+      "mae_increase": 1.312
+    },
+    {
+      "feature": "so2",
+      "mae_increase": 1.002
+    },
+    {
+      "feature": "hour",
+      "mae_increase": 0.813
+    },
+    {
+      "feature": "temp_c",
+      "mae_increase": 0.506
+    },
+    {
+      "feature": "humidity_pct",
+      "mae_increase": 0.294
+    }
+  ],
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_mae": 30.301,
+      "val_mae": 30.711,
+      "val_rmse": 39.342,
+      "val_cls_acc": 0.6704
+    },
+    {
+      "epoch": 2,
+      "train_mae": 19.439,
+      "val_mae": 20.038,
+      "val_rmse": 26.471,
+      "val_cls_acc": 0.752
+    },
+    {
+      "epoch": 3,
+      "train_mae": 17.378,
+      "val_mae": 17.865,
+      "val_rmse": 22.733,
+      "val_cls_acc": 0.7965
+    },
+    {
+      "epoch": 4,
+      "train_mae": 14.732,
+      "val_mae": 15.259,
+      "val_rmse": 20.029,
+      "val_cls_acc": 0.818
+    },
+    {
+      "epoch": 5,
+      "train_mae": 13.316,
+      "val_mae": 13.839,
+      "val_rmse": 17.915,
+      "val_cls_acc": 0.8379
+    },
+    {
+      "epoch": 6,
+      "train_mae": 12.51,
+      "val_mae": 12.821,
+      "val_rmse": 16.385,
+      "val_cls_acc": 0.8526
+    },
+    {
+      "epoch": 7,
+      "train_mae": 12.095,
+      "val_mae": 12.39,
+      "val_rmse": 15.859,
+      "val_cls_acc": 0.8647
+    },
+    {
+      "epoch": 8,
+      "train_mae": 10.371,
+      "val_mae": 10.622,
+      "val_rmse": 13.546,
+      "val_cls_acc": 0.873
+    },
+    {
+      "epoch": 9,
+      "train_mae": 9.867,
+      "val_mae": 10.053,
+      "val_rmse": 12.815,
+      "val_cls_acc": 0.8863
+    },
+    {
+      "epoch": 10,
+      "train_mae": 9.893,
+      "val_mae": 10.05,
+      "val_rmse": 12.729,
+      "val_cls_acc": 0.8921
+    },
+    {
+      "epoch": 11,
+      "train_mae": 9.224,
+      "val_mae": 9.373,
+      "val_rmse": 11.926,
+      "val_cls_acc": 0.8915
+    },
+    {
+      "epoch": 12,
+      "train_mae": 8.874,
+      "val_mae": 8.998,
+      "val_rmse": 11.468,
+      "val_cls_acc": 0.903
+    },
+    {
+      "epoch": 13,
+      "train_mae": 8.389,
+      "val_mae": 8.47,
+      "val_rmse": 10.683,
+      "val_cls_acc": 0.9069
+    },
+    {
+      "epoch": 14,
+      "train_mae": 8.629,
+      "val_mae": 8.727,
+      "val_rmse": 11.147,
+      "val_cls_acc": 0.9089
+    },
+    {
+      "epoch": 15,
+      "train_mae": 8.181,
+      "val_mae": 8.272,
+      "val_rmse": 10.476,
+      "val_cls_acc": 0.9107
+    }
+  ]
+}

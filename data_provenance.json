@@ -1,0 +1,81 @@
+{
+  "project": "AeroNet ANN \u2014 Air Quality Prediction System",
+  "data_honesty_policy": "Offline sandbox benchmarks use a clearly labelled synthetic stress-test generator calibrated to CPCB/WHO concentration ranges. For production or academic evaluation, train locally on real open monitoring datasets listed below.",
+  "standards": [
+    {
+      "name": "CPCB National Air Quality Index (India)",
+      "authority": "Central Pollution Control Board (CPCB) & IIT Kanpur",
+      "launched": "2014-10-17",
+      "url": "https://www.pib.gov.in/newsite/printrelease.aspx?relid=110654",
+      "reference_guide": "https://swechha.in/learn/cpcb-aqi",
+      "categories": 6,
+      "scale": "0-500",
+      "pollutants": [
+        "PM2.5",
+        "PM10",
+        "NO2",
+        "SO2",
+        "CO",
+        "O3",
+        "NH3",
+        "Pb"
+      ],
+      "rule": "Overall AQI equals the maximum sub-index across at least 3 valid pollutants, including at least one particulate (PM2.5 or PM10)."
+    },
+    {
+      "name": "WHO Global Air Quality Guidelines (2021)",
+      "authority": "World Health Organization",
+      "year": 2021,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12052406/",
+      "summary_table": "https://aethair.io/standards/who_aqg_2021/",
+      "limits_24h_or_8h": {
+        "PM2.5_24h_ugm3": 15,
+        "PM10_24h_ugm3": 45,
+        "NO2_24h_ugm3": 25,
+        "SO2_24h_ugm3": 40,
+        "CO_24h_mgm3": 4,
+        "O3_8h_ugm3": 100
+      }
+    }
+  ],
+  "real_open_datasets": [
+    {
+      "name": "Beijing Multi-Site Air-Quality Data Set",
+      "source": "UCI Machine Learning Repository (#501)",
+      "url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+      "kaggle_mirror": "https://www.kaggle.com/datasets/sid321axn/beijing-multisite-airquality-data-set",
+      "rows": 420768,
+      "granularity": "Hourly (12 monitoring sites, Mar 2013 \u2013 Feb 2017)",
+      "features": [
+        "PM2.5",
+        "PM10",
+        "SO2",
+        "NO2",
+        "CO",
+        "O3",
+        "TEMP",
+        "PRES",
+        "DEWP",
+        "RAIN",
+        "wd",
+        "WSPM"
+      ],
+      "license": "CC BY 4.0",
+      "known_limits": "Single metropolitan region (Beijing); meteorological patterns and winter heating emissions differ from Indo-Gangetic Plain cities."
+    },
+    {
+      "name": "Air Quality Data in India (2015\u20132024)",
+      "source": "Kaggle / CPCB Station & City Archives",
+      "url": "https://www.kaggle.com/datasets/ankushpanday1/air-quality-data-in-india-2015-2024/",
+      "files": [
+        "city_day.csv",
+        "city_hour.csv",
+        "station_day.csv",
+        "station_hour.csv"
+      ],
+      "coverage": "26 Indian cities including Lucknow, Delhi, Gurugram, Patna, Mumbai, Bengaluru, Chennai, Kolkata",
+      "license": "CC0: Public Domain",
+      "known_limits": "Contains sensor downtime gaps (missing values); urban monitoring stations under-represent rural air quality."
+    }
+  ]
+}
